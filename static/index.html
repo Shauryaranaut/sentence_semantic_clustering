@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sentence Cluster Studio</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Sentence Cluster Studio</p>
+          <h1>Turn sentence files into clean, downloadable clusters.</h1>
+          <p class="subhead">Drop a CSV, XLSX workbook, or period-separated TXT file to group related sentences and export the result as an Excel file.</p>
+        </div>
+        <div class="stats" aria-label="Supported formats">
+          <span>CSV</span>
+          <span>XLSX</span>
+          <span>TXT</span>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-panel">
+          <label id="dropzone" class="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept=".csv,.xlsx,.xlsm,.xltx,.xltm,.txt">
+            <span class="upload-icon" aria-hidden="true">+</span>
+            <span class="drop-title">Drop your file here</span>
+              <span class="drop-copy">or browse for a CSV, XLSX, or TXT file</span>
+          </label>
+
+          <div id="fileCard" class="file-card hidden">
+            <div>
+              <span class="file-label">Selected file</span>
+              <strong id="fileName"></strong>
+            </div>
+            <button id="clearButton" type="button" class="ghost-button">Clear</button>
+          </div>
+
+          <button id="processButton" type="button" class="primary-button" disabled>
+            Process file
+          </button>
+
+          <div id="status" class="status hidden" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <div>
+              <strong>Clustering sentences</strong>
+              <span>Reading your file, scoring similarity, and preparing the Excel export.</span>
+            </div>
+          </div>
+
+          <p id="errorBox" class="error hidden"></p>
+        </div>
+
+        <div class="guidance">
+          <h2>Input rules</h2>
+          <ul>
+            <li>CSV files should contain one main sentence column.</li>
+            <li>XLSX files can include a header such as Sentence or Text.</li>
+            <li>TXT files are split into sentences using periods, question marks, exclamation marks, or new lines.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Results</p>
+            <h2 id="resultsTitle"></h2>
+          </div>
+          <a id="downloadLink" class="download-button" href="#">Download Excel</a>
+        </div>
+        <div id="clusterGrid" class="cluster-grid"></div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
